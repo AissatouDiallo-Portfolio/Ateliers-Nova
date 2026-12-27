@@ -1,0 +1,12 @@
+{
+  "name": "Performance industrielle",
+  "dataColors": [
+    "#008D89",
+    "#D97435",
+    "#2668AB",
+    "#7669A9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B273E",
+  "tableAccent": "#008D89"
+}

@@ -1,0 +1,96 @@
+// Aissatou Diallo / Ateliers Nova
+// Catalogue exécutable dans la vue de requêtes DAX. Les définitions sont locales à cette requête.
+DEFINE
+    // 01 Production   Unités produites sur le périmètre filtré.
+    MEASURE 'Production'[Unités produites] = SUM('Production'[Produites])
+    // 01 Production   Unités prévues sur le périmètre filtré.
+    MEASURE 'Production'[Unités prévues] = SUM('Production'[Prévues])
+    // 01 Production   Volume produit divisé par le volume prévu. Le volume inclut les rebuts.
+    MEASURE 'Production'[Plan réalisé] = DIVIDE([Unités produites], [Unités prévues])
+    // 02 Qualité   Rebuts sur le périmètre filtré.
+    MEASURE 'Production'[Rebuts] = SUM('Production'[Base Rebuts])
+    // 02 Qualité   Nombre d’unités rebutées rapporté aux unités fabriquées.
+    MEASURE 'Production'[Taux de rebut] = DIVIDE([Rebuts], [Unités produites])
+    // 02 Qualité   Cible de rebut. 3 % par défaut en l’absence de valeur unique.
+    MEASURE 'Production'[Objectif rebuts] = SELECTEDVALUE('Seuil'[Taux], 0.03)
+    // 03 Budget   Budget sur le périmètre filtré.
+    MEASURE 'Production'[Budget] = SUM('Production'[Base Budget])
+    // 03 Budget   Coût réel sur le périmètre filtré.
+    MEASURE 'Production'[Coût réel] = SUM('Production'[Coût])
+    // 03 Budget   Coût réel moins budget initial. Un résultat positif signale un dépassement.
+    MEASURE 'Production'[Écart budget] = [Coût réel] - [Budget]
+    // 03 Budget   Coût unitaire sur le périmètre filtré.
+    MEASURE 'Production'[Coût unitaire] = DIVIDE([Coût réel], [Unités produites])
+    // 02 Qualité   Dimension sur le périmètre filtré.
+    MEASURE 'Production'[Dimension] = SUM('Production'[Base Dimension])
+    // 02 Qualité   Surface sur le périmètre filtré.
+    MEASURE 'Production'[Surface] = SUM('Production'[Base Surface])
+    // 02 Qualité   Assemblage sur le périmètre filtré.
+    MEASURE 'Production'[Assemblage] = SUM('Production'[Base Assemblage])
+    // 02 Qualité   Nombre de pièces écartées pour le motif sélectionné, issu du dépivotage en Power Query.
+    MEASURE 'Production'[Rebuts par cause] = SUM('Rejets'[Nombre])
+    // 01 Production   Volume restant après exclusion des unités écartées.
+    MEASURE 'Production'[Unités conformes] = [Unités produites] - [Rebuts]
+    // 01 Production   Surproduction positive ou volume manquant négatif.
+    MEASURE 'Production'[Écart unités] = [Unités produites] - [Unités prévues]
+    // 03 Budget   Coût complet modélisé rapporté aux pièces conformes.
+    MEASURE 'Production'[Coût par conforme] = DIVIDE([Coût réel], [Unités conformes])
+    // 03 Budget   Production réelle au coût unitaire budgété de chaque couple atelier et mois.
+    MEASURE 'Production'[Budget flexible] = SUMX('Production', 'Production'[Produites] * DIVIDE('Production'[Base Budget], 'Production'[Prévues]))
+    // 03 Budget   Effet du volume et de la répartition des sites sur le budget.
+    MEASURE 'Production'[Effet volume] = [Budget flexible] - [Budget]
+    // 03 Budget   Surcoût à volumes réels. Le détail des causes requiert des données de prix et de consommation.
+    MEASURE 'Production'[Effet coût] = [Coût réel] - [Budget flexible]
+    // 04 Contrôles   Le rapprochement doit rendre zéro.
+    MEASURE 'Production'[Écart non expliqué] = ROUND([Écart budget] - [Effet coût] - [Effet volume], 2)
+    // 05 Simulation   Plafond entier obtenu sur le périmètre agrégé.
+    MEASURE 'Production'[Rebuts autorisés] = INT(ROUND([Unités produites] * [Objectif rebuts], 8))
+    // 05 Simulation   Nombre minimal de rejets à prévenir à production constante pour respecter la cible. Valeur non additive.
+    MEASURE 'Production'[Rebuts à éviter] = IF(ISBLANK([Unités produites]), BLANK(), MAX(0, [Rebuts] - [Rebuts autorisés]))
+    // 05 Simulation   Somme des efforts à fournir si chaque atelier doit respecter sa propre cible.
+    MEASURE 'Production'[Rebuts à éviter localement] = SUMX(VALUES('Sites'[Site]), [Rebuts à éviter])
+    // 05 Simulation   Écart du taux de rebut à la cible en points de pourcentage.
+    MEASURE 'Production'[Écart cible en points] = 100 * ([Taux de rebut] - [Objectif rebuts])
+    // 04 Contrôles   Toutes causes confondues, le total des motifs doit égaler les rebuts déclarés.
+    MEASURE 'Production'[Contrôle des causes] = CALCULATE([Rebuts par cause], REMOVEFILTERS('Causes')) - [Rebuts]
+    // 06 Temps   Unités produites depuis le début de l’année.
+    MEASURE 'Production'[Production cumulée] = TOTALYTD([Unités produites], 'Calendrier'[Date])
+    // 06 Temps   Comparatif avec le mois précédent pour une sélection mensuelle unique. Janvier reste vide.
+    MEASURE 'Production'[Taux M-1] = IF(HASONEVALUE('Calendrier'[OrdreMois]), CALCULATE([Taux de rebut], DATEADD('Calendrier'[Date], -1, MONTH)))
+    // 06 Temps   Variation mensuelle, en points de pourcentage.
+    MEASURE 'Production'[Variation en points] = VAR _avant = [Taux M-1] RETURN IF(NOT ISBLANK(_avant), 100 * ([Taux de rebut] - _avant))
+    // 02 Qualité   Classement par taux de rebut décroissant dans le périmètre sélectionné.
+    MEASURE 'Production'[Rang atelier] = IF(ISINSCOPE('Sites'[Site]), RANKX(ALLSELECTED('Sites'[Site]), [Taux de rebut], , DESC, DENSE))
+EVALUATE
+ROW(
+    "Unités produites", [Unités produites],
+    "Unités prévues", [Unités prévues],
+    "Plan réalisé", [Plan réalisé],
+    "Rebuts", [Rebuts],
+    "Taux de rebut", [Taux de rebut],
+    "Objectif rebuts", [Objectif rebuts],
+    "Budget", [Budget],
+    "Coût réel", [Coût réel],
+    "Écart budget", [Écart budget],
+    "Coût unitaire", [Coût unitaire],
+    "Dimension", [Dimension],
+    "Surface", [Surface],
+    "Assemblage", [Assemblage],
+    "Rebuts par cause", [Rebuts par cause],
+    "Unités conformes", [Unités conformes],
+    "Écart unités", [Écart unités],
+    "Coût par conforme", [Coût par conforme],
+    "Budget flexible", [Budget flexible],
+    "Effet volume", [Effet volume],
+    "Effet coût", [Effet coût],
+    "Écart non expliqué", [Écart non expliqué],
+    "Rebuts autorisés", [Rebuts autorisés],
+    "Rebuts à éviter", [Rebuts à éviter],
+    "Rebuts à éviter localement", [Rebuts à éviter localement],
+    "Écart cible en points", [Écart cible en points],
+    "Contrôle des causes", [Contrôle des causes],
+    "Production cumulée", [Production cumulée],
+    "Taux M-1", [Taux M-1],
+    "Variation en points", [Variation en points],
+    "Rang atelier", [Rang atelier]
+)

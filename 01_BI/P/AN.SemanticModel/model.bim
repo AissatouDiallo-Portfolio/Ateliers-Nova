@@ -1,0 +1,795 @@
+{
+  "name": "Performance_Industrielle",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "fr-FR",
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CheminExcel",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=false]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Production",
+        "columns": [
+          {
+            "name": "Mois",
+            "sourceColumn": "Mois",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "OrdreMois",
+            "isHidden": true,
+            "lineageTag": "1571e4da-f3a2-59d5-aa92-a2eee5098755"
+          },
+          {
+            "name": "OrdreMois",
+            "sourceColumn": "OrdreMois",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "lineageTag": "75067016-c653-5ca9-b739-5aeb686cb8f4"
+          },
+          {
+            "name": "Site",
+            "sourceColumn": "Site",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "lineageTag": "9c9a87ae-412b-541c-a6a1-6f27cd1e9f5a"
+          },
+          {
+            "name": "Prévues",
+            "sourceColumn": "Prévues",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "lineageTag": "a287dfa7-f00f-5fef-b239-7fbf733735d1"
+          },
+          {
+            "name": "Produites",
+            "sourceColumn": "Produites",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "lineageTag": "afccca45-119b-51eb-8049-ef4972035288"
+          },
+          {
+            "name": "Base Rebuts",
+            "sourceColumn": "Rebuts",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "lineageTag": "f18bc177-9054-57f0-b914-f2e5662e4e6e"
+          },
+          {
+            "name": "Base Budget",
+            "sourceColumn": "Budget",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "lineageTag": "86baad3c-58d6-52e4-83ce-20d200341f56"
+          },
+          {
+            "name": "Coût",
+            "sourceColumn": "Coût",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "lineageTag": "471333b4-9ea0-5c8c-9928-c9823ddc36de"
+          },
+          {
+            "name": "Base Dimension",
+            "sourceColumn": "Dimension",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "lineageTag": "a19631eb-2776-5f01-8d00-95eb371e5740"
+          },
+          {
+            "name": "Base Surface",
+            "sourceColumn": "Surface",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "lineageTag": "8b3f43ad-b4a9-5714-b295-b3b8753c1be9"
+          },
+          {
+            "name": "Base Assemblage",
+            "sourceColumn": "Assemblage",
+            "dataType": "int64",
+            "summarizeBy": "sum",
+            "isHidden": true,
+            "lineageTag": "67755a35-f706-5e7e-885c-5c95974ff0a0"
+          },
+          {
+            "name": "DateMois",
+            "dataType": "dateTime",
+            "sourceColumn": "DateMois",
+            "summarizeBy": "none",
+            "lineageTag": "7eea3b30-43af-5849-8295-60677ad2c66d",
+            "isHidden": true,
+            "formatString": "dd/MM/yyyy"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Unités produites",
+            "expression": "SUM('Production'[Produites])",
+            "formatString": "#,0",
+            "lineageTag": "8b4fb384-caee-5cd7-ad9b-19efa3053662",
+            "displayFolder": "01 Production",
+            "description": "Unités produites sur le périmètre filtré."
+          },
+          {
+            "name": "Unités prévues",
+            "expression": "SUM('Production'[Prévues])",
+            "formatString": "#,0",
+            "lineageTag": "4e1cf5ec-65dc-5e4e-bb08-993a63ead243",
+            "displayFolder": "01 Production",
+            "description": "Unités prévues sur le périmètre filtré."
+          },
+          {
+            "name": "Plan réalisé",
+            "expression": "DIVIDE([Unités produites], [Unités prévues])",
+            "formatString": "0.0%",
+            "lineageTag": "d2f11786-3f64-53e1-bf40-049ff62cb052",
+            "displayFolder": "01 Production",
+            "description": "Volume produit divisé par le volume prévu. Le volume inclut les rebuts."
+          },
+          {
+            "name": "Rebuts",
+            "expression": "SUM('Production'[Base Rebuts])",
+            "formatString": "#,0",
+            "lineageTag": "abe5b6db-727a-574d-9b56-21874ca04afe",
+            "displayFolder": "02 Qualité",
+            "description": "Rebuts sur le périmètre filtré."
+          },
+          {
+            "name": "Taux de rebut",
+            "expression": "DIVIDE([Rebuts], [Unités produites])",
+            "formatString": "0.00%",
+            "lineageTag": "98e5c7e9-f4aa-5fea-8179-b3b8d8e3897c",
+            "displayFolder": "02 Qualité",
+            "description": "Nombre d’unités rebutées rapporté aux unités fabriquées."
+          },
+          {
+            "name": "Objectif rebuts",
+            "expression": "SELECTEDVALUE('Seuil'[Taux], 0.03)",
+            "formatString": "0.0%",
+            "description": "Cible de rebut. 3 % par défaut en l’absence de valeur unique.",
+            "lineageTag": "0881345c-4d23-56cc-be48-239b1cb8489a",
+            "displayFolder": "02 Qualité"
+          },
+          {
+            "name": "Budget",
+            "expression": "SUM('Production'[Base Budget])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "7ff49dd9-3120-5ee8-b520-3946927873a0",
+            "displayFolder": "03 Budget",
+            "description": "Budget sur le périmètre filtré."
+          },
+          {
+            "name": "Coût réel",
+            "expression": "SUM('Production'[Coût])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "1c1bf545-9c6a-5822-b2f0-372ce0281fd9",
+            "displayFolder": "03 Budget",
+            "description": "Coût réel sur le périmètre filtré."
+          },
+          {
+            "name": "Écart budget",
+            "expression": "[Coût réel] - [Budget]",
+            "formatString": "+#,0 \"€\";-#,0 \"€\";0 \"€\"",
+            "lineageTag": "4276d9f9-2559-5389-82f9-2edd73c910f2",
+            "displayFolder": "03 Budget",
+            "description": "Coût réel moins budget initial. Un résultat positif signale un dépassement."
+          },
+          {
+            "name": "Coût unitaire",
+            "expression": "DIVIDE([Coût réel], [Unités produites])",
+            "formatString": "0.00 \"€\"",
+            "lineageTag": "18390875-0c4b-5404-abd1-8d63852d08a8",
+            "displayFolder": "03 Budget",
+            "description": "Coût unitaire sur le périmètre filtré."
+          },
+          {
+            "name": "Dimension",
+            "expression": "SUM('Production'[Base Dimension])",
+            "formatString": "#,0",
+            "lineageTag": "2c7f097d-d838-52f8-a557-56b759bf86d4",
+            "displayFolder": "02 Qualité",
+            "description": "Dimension sur le périmètre filtré."
+          },
+          {
+            "name": "Surface",
+            "expression": "SUM('Production'[Base Surface])",
+            "formatString": "#,0",
+            "lineageTag": "64c5e7f5-7760-5399-a21f-5b93ddae7a03",
+            "displayFolder": "02 Qualité",
+            "description": "Surface sur le périmètre filtré."
+          },
+          {
+            "name": "Assemblage",
+            "expression": "SUM('Production'[Base Assemblage])",
+            "formatString": "#,0",
+            "lineageTag": "20134bed-9be6-50da-a40d-9ea95372ffaf",
+            "displayFolder": "02 Qualité",
+            "description": "Assemblage sur le périmètre filtré."
+          },
+          {
+            "name": "Rebuts par cause",
+            "expression": "SUM('Rejets'[Nombre])",
+            "formatString": "#,0",
+            "description": "Nombre de pièces écartées pour le motif sélectionné, issu du dépivotage en Power Query.",
+            "lineageTag": "0a2da068-2abf-5bdb-a057-fe497cac7a70",
+            "displayFolder": "02 Qualité"
+          },
+          {
+            "name": "Unités conformes",
+            "expression": "[Unités produites] - [Rebuts]",
+            "formatString": "#,0",
+            "displayFolder": "01 Production",
+            "description": "Volume restant après exclusion des unités écartées.",
+            "lineageTag": "e38f31d8-09f0-5eb6-8d6d-8ccca3e770fe"
+          },
+          {
+            "name": "Écart unités",
+            "expression": "[Unités produites] - [Unités prévues]",
+            "formatString": "#,0",
+            "displayFolder": "01 Production",
+            "description": "Surproduction positive ou volume manquant négatif.",
+            "lineageTag": "780339e8-18ea-5d2b-8cc3-2503ce532591"
+          },
+          {
+            "name": "Coût par conforme",
+            "expression": "DIVIDE([Coût réel], [Unités conformes])",
+            "formatString": "0.00 \"€\"",
+            "displayFolder": "03 Budget",
+            "description": "Coût complet modélisé rapporté aux pièces conformes.",
+            "lineageTag": "0eb1d3b5-e849-5645-bc57-1425de411879"
+          },
+          {
+            "name": "Budget flexible",
+            "expression": "SUMX('Production', 'Production'[Produites] * DIVIDE('Production'[Base Budget], 'Production'[Prévues]))",
+            "formatString": "#,0 \"€\";-#,0 \"€\";0 \"€\"",
+            "displayFolder": "03 Budget",
+            "description": "Production réelle au coût unitaire budgété de chaque couple atelier et mois.",
+            "lineageTag": "0235b411-9c83-5f47-b3c9-bedf562fdd31"
+          },
+          {
+            "name": "Effet volume",
+            "expression": "[Budget flexible] - [Budget]",
+            "formatString": "#,0 \"€\";-#,0 \"€\";0 \"€\"",
+            "displayFolder": "03 Budget",
+            "description": "Effet du volume et de la répartition des sites sur le budget.",
+            "lineageTag": "4086f8b3-8bab-5040-b823-613a25dfffe9"
+          },
+          {
+            "name": "Effet coût",
+            "expression": "[Coût réel] - [Budget flexible]",
+            "formatString": "#,0 \"€\";-#,0 \"€\";0 \"€\"",
+            "displayFolder": "03 Budget",
+            "description": "Surcoût à volumes réels. Le détail des causes requiert des données de prix et de consommation.",
+            "lineageTag": "f08117ee-7930-52bc-b1f6-f4f027a984fc"
+          },
+          {
+            "name": "Écart non expliqué",
+            "expression": "ROUND([Écart budget] - [Effet coût] - [Effet volume], 2)",
+            "formatString": "#,0 \"€\";-#,0 \"€\";0 \"€\"",
+            "displayFolder": "04 Contrôles",
+            "description": "Le rapprochement doit rendre zéro.",
+            "lineageTag": "3c871c68-3f0f-5c9e-a68d-06c2016838d2"
+          },
+          {
+            "name": "Rebuts autorisés",
+            "expression": "INT(ROUND([Unités produites] * [Objectif rebuts], 8))",
+            "formatString": "#,0",
+            "displayFolder": "05 Simulation",
+            "description": "Plafond entier obtenu sur le périmètre agrégé.",
+            "lineageTag": "e75ac9ce-d882-54bc-8776-5566de0fabde"
+          },
+          {
+            "name": "Rebuts à éviter",
+            "expression": "IF(ISBLANK([Unités produites]), BLANK(), MAX(0, [Rebuts] - [Rebuts autorisés]))",
+            "formatString": "#,0",
+            "displayFolder": "05 Simulation",
+            "description": "Nombre minimal de rejets à prévenir à production constante pour respecter la cible. Valeur non additive.",
+            "lineageTag": "cc98d5e9-de10-570f-8bb6-4a3d47ec5132"
+          },
+          {
+            "name": "Rebuts à éviter localement",
+            "expression": "SUMX(VALUES('Sites'[Site]), [Rebuts à éviter])",
+            "formatString": "#,0",
+            "displayFolder": "05 Simulation",
+            "description": "Somme des efforts à fournir si chaque atelier doit respecter sa propre cible.",
+            "lineageTag": "eba4c76c-7beb-5974-8147-8474b8adee06"
+          },
+          {
+            "name": "Écart cible en points",
+            "expression": "100 * ([Taux de rebut] - [Objectif rebuts])",
+            "formatString": "0.00 \"pt\"",
+            "displayFolder": "05 Simulation",
+            "description": "Écart du taux de rebut à la cible en points de pourcentage.",
+            "lineageTag": "990602b3-a2db-5ad5-9a80-26fffa3a1147"
+          },
+          {
+            "name": "Contrôle des causes",
+            "expression": "CALCULATE([Rebuts par cause], REMOVEFILTERS('Causes')) - [Rebuts]",
+            "formatString": "#,0",
+            "displayFolder": "04 Contrôles",
+            "description": "Toutes causes confondues, le total des motifs doit égaler les rebuts déclarés.",
+            "lineageTag": "6019c2a4-17c6-5492-8cfd-78732dd3ccfd"
+          },
+          {
+            "name": "Production cumulée",
+            "expression": "TOTALYTD([Unités produites], 'Calendrier'[Date])",
+            "formatString": "#,0",
+            "displayFolder": "06 Temps",
+            "description": "Unités produites depuis le début de l’année.",
+            "lineageTag": "95ef5f63-8b84-5a07-97ab-5b18d85511eb"
+          },
+          {
+            "name": "Taux M-1",
+            "expression": "IF(HASONEVALUE('Calendrier'[OrdreMois]), CALCULATE([Taux de rebut], DATEADD('Calendrier'[Date], -1, MONTH)))",
+            "formatString": "0.00%",
+            "displayFolder": "06 Temps",
+            "description": "Comparatif avec le mois précédent pour une sélection mensuelle unique. Janvier reste vide.",
+            "lineageTag": "d2fc6939-df71-5d59-a917-373ad61038c6"
+          },
+          {
+            "name": "Variation en points",
+            "expression": "VAR _avant = [Taux M-1] RETURN IF(NOT ISBLANK(_avant), 100 * ([Taux de rebut] - _avant))",
+            "formatString": "0.00 \"pt\"",
+            "displayFolder": "06 Temps",
+            "description": "Variation mensuelle, en points de pourcentage.",
+            "lineageTag": "310ce94e-2708-5427-abd7-dd301d40aabd"
+          },
+          {
+            "name": "Rang atelier",
+            "expression": "IF(ISINSCOPE('Sites'[Site]), RANKX(ALLSELECTED('Sites'[Site]), [Taux de rebut], , DESC, DENSE))",
+            "formatString": "#,0",
+            "displayFolder": "02 Qualité",
+            "description": "Classement par taux de rebut décroissant dans le périmètre sélectionné.",
+            "lineageTag": "0ac48e37-a448-519d-b537-88ca3354133d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Production",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Aissatou Diallo / Ateliers Nova",
+                "let",
+                "    Source = if CheminExcel = null or Text.Trim(CheminExcel) = \"\" then #table(",
+                "        {\"Mois\", \"OrdreMois\", \"Site\", \"Prévues\", \"Produites\", \"Rebuts\", \"Budget\", \"Coût\", \"Dimension\", \"Surface\", \"Assemblage\"}",
+                "        , {{\"Jan\", 1, \"Lille\", 9780, 9293, 410, 166260, 174832, 171, 124, 115},",
+                "        {\"Jan\", 1, \"Lyon\", 11811, 10979, 568, 212598, 223908, 258, 191, 119},",
+                "        {\"Jan\", 1, \"Nantes\", 13274, 12702, 539, 252206, 262358, 225, 183, 131},",
+                "        {\"Fév\", 2, \"Lille\", 10594, 10755, 442, 180098, 181224, 187, 135, 120},",
+                "        {\"Fév\", 2, \"Lyon\", 12811, 12803, 612, 230598, 239126, 270, 180, 162},",
+                "        {\"Fév\", 2, \"Nantes\", 12564, 12496, 484, 238716, 237771, 224, 161, 99},",
+                "        {\"Mar\", 3, \"Lille\", 11024, 10825, 403, 187408, 189980, 175, 127, 101},",
+                "        {\"Mar\", 3, \"Lyon\", 12197, 12135, 482, 219546, 227514, 219, 157, 106},",
+                "        {\"Mar\", 3, \"Nantes\", 13137, 13838, 478, 249603, 253676, 223, 152, 103},",
+                "        {\"Avr\", 4, \"Lille\", 11101, 10457, 380, 188717, 190780, 157, 126, 97},",
+                "        {\"Avr\", 4, \"Lyon\", 13034, 12033, 538, 234612, 244612, 236, 163, 139},",
+                "        {\"Avr\", 4, \"Nantes\", 14268, 14127, 533, 271092, 278301, 248, 186, 99},",
+                "        {\"Mai\", 5, \"Lille\", 11342, 11850, 403, 192814, 194578, 185, 129, 89},",
+                "        {\"Mai\", 5, \"Lyon\", 12391, 12958, 500, 223038, 228512, 213, 146, 141},",
+                "        {\"Mai\", 5, \"Nantes\", 13970, 14638, 479, 265430, 270487, 210, 165, 104},",
+                "        {\"Juin\", 6, \"Lille\", 10992, 11089, 333, 186864, 186491, 153, 108, 72},",
+                "        {\"Juin\", 6, \"Lyon\", 13494, 13649, 476, 242892, 247306, 198, 158, 120},",
+                "        {\"Juin\", 6, \"Nantes\", 14495, 14658, 436, 275405, 276617, 204, 148, 84},",
+                "        {\"Juil\", 7, \"Lille\", 11595, 10959, 324, 197115, 193158, 135, 108, 81},",
+                "        {\"Juil\", 7, \"Lyon\", 12668, 12047, 411, 228024, 221870, 183, 142, 86},",
+                "        {\"Juil\", 7, \"Nantes\", 13118, 13164, 388, 249242, 245645, 177, 135, 76},",
+                "        {\"Aoû\", 8, \"Lille\", 12141, 11301, 496, 206397, 219486, 221, 167, 108},",
+                "        {\"Aoû\", 8, \"Lyon\", 14001, 12522, 668, 252018, 269963, 283, 217, 168},",
+                "        {\"Aoû\", 8, \"Nantes\", 15348, 14582, 671, 291612, 307034, 302, 232, 137},",
+                "        {\"Sep\", 9, \"Lille\", 12548, 13216, 368, 213316, 209893, 169, 118, 81},",
+                "        {\"Sep\", 9, \"Lyon\", 12637, 12083, 394, 227466, 232433, 163, 122, 109},",
+                "        {\"Sep\", 9, \"Nantes\", 14194, 14784, 387, 269686, 266579, 166, 119, 102},",
+                "        {\"Oct\", 10, \"Lille\", 11872, 12106, 347, 201824, 204709, 159, 104, 84},",
+                "        {\"Oct\", 10, \"Lyon\", 13520, 13786, 428, 243360, 251030, 193, 126, 109},",
+                "        {\"Oct\", 10, \"Nantes\", 14527, 14899, 425, 276013, 273275, 188, 145, 92},",
+                "        {\"Nov\", 11, \"Lille\", 12299, 13534, 313, 209083, 215084, 145, 93, 75},",
+                "        {\"Nov\", 11, \"Lyon\", 13751, 14821, 461, 247518, 261380, 193, 157, 111},",
+                "        {\"Nov\", 11, \"Nantes\", 14734, 15825, 387, 279946, 279839, 166, 120, 101},",
+                "        {\"Déc\", 12, \"Lille\", 12132, 13343, 329, 206244, 214313, 144, 102, 83},",
+                "        {\"Déc\", 12, \"Lyon\", 13859, 14477, 446, 249462, 267585, 205, 152, 89},",
+                "        {\"Déc\", 12, \"Nantes\", 14600, 16590, 419, 277400, 291187, 182, 141, 96}})",
+                "    else Excel.Workbook(File.Contents(CheminExcel), null, true){[Item=\"Production\", Kind=\"Table\"]}[Data],",
+                "    Types = Table.TransformColumnTypes(Source, {{\"Mois\", type text}, {\"OrdreMois\", Int64.Type}, {\"Site\", type text}, {\"Prévues\", Int64.Type}, {\"Produites\", Int64.Type}, {\"Rebuts\", Int64.Type}, {\"Budget\", Int64.Type}, {\"Coût\", Int64.Type}, {\"Dimension\", Int64.Type}, {\"Surface\", Int64.Type}, {\"Assemblage\", Int64.Type}}, \"fr-FR\"),",
+                "    Net = Table.TransformColumns(Types, {{\"Site\", each Text.Trim(Text.Clean(_)), type text}, {\"Mois\", each Text.Trim(_), type text}}),",
+                "    Rejets = Table.SelectRows(Net, each List.NonNullCount(Record.FieldValues(_)) <> 11 or [Prévues] <= 0 or [Produites] <= 0 or [Rebuts] < 0 or [Rebuts] > [Produites] or [Budget] < 0 or [Coût] < 0 or [OrdreMois] < 1 or [OrdreMois] > 12 or not List.Contains({\"Lille\",\"Lyon\",\"Nantes\"},[Site]) or List.Min({[Dimension],[Surface],[Assemblage]}) < 0 or [Rebuts] <> [Dimension]+[Surface]+[Assemblage]),",
+                "    Valide = if Table.RowCount(Rejets) > 0 or Table.RowCount(Net) <> 36 or Table.RowCount(Table.Distinct(Net,{\"Site\",\"OrdreMois\"})) <> 36 then error \"Vérifier les 36 couples atelier et mois, les quantités et les causes.\" else Net,",
+                "    Dates = Table.AddColumn(Valide,\"DateMois\",each #date(2026,[OrdreMois],1),type date)",
+                "in",
+                "    Dates"
+              ]
+            }
+          }
+        ],
+        "description": "Volumes et dépenses mensuels réels et budgétés. Une ligne par mois et site en 2026.",
+        "lineageTag": "c64afe48-59a2-5491-8ba8-687127e0f6b9",
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Causes",
+        "columns": [
+          {
+            "name": "Cause",
+            "dataType": "string",
+            "sourceColumn": "Cause",
+            "summarizeBy": "none",
+            "isKey": true,
+            "isNullable": false,
+            "lineageTag": "4e91a7bc-d388-5d72-a3b1-c54af3bf141f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Causes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "// Aissatou Diallo / Ateliers Nova\n#table(type table [Cause = text], {{\"Dimension\"}, {\"Surface\"}, {\"Assemblage\"}})"
+            }
+          }
+        ],
+        "description": "Motif unique de rebut. Le total publié doit correspondre au total du relevé de production.",
+        "lineageTag": "9adea53d-dc34-5dc8-a0a1-70b73c62f87a",
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Sites",
+        "description": "Ateliers accessibles selon le rôle.",
+        "lineageTag": "8f8826be-fb98-563d-a221-a66e9e65e805",
+        "columns": [
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "89e3c3a3-38f9-557e-bed2-189ee420e13c",
+            "isKey": true,
+            "isNullable": false
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sites",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Aissatou Diallo / Ateliers Nova",
+                "#table(type table [Site=text], {{\"Lille\"},{\"Lyon\"},{\"Nantes\"}})"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Calendrier",
+        "description": "Calendrier quotidien 2026. La production mensuelle se rattache au premier jour du mois.",
+        "lineageTag": "1123a1a6-37c7-5568-8acc-6497a348871f",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "lineageTag": "1c1f2fbb-028e-5369-8d08-54dc86b3259b",
+            "isKey": true,
+            "isNullable": false,
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Année",
+            "dataType": "int64",
+            "sourceColumn": "Année",
+            "summarizeBy": "none",
+            "lineageTag": "d2c7553a-e46d-51f2-a5ec-3474e84d7af5"
+          },
+          {
+            "name": "Trimestre",
+            "dataType": "string",
+            "sourceColumn": "Trimestre",
+            "summarizeBy": "none",
+            "lineageTag": "b50a17b0-b8f0-5d32-8b82-b167da8d43c3"
+          },
+          {
+            "name": "OrdreMois",
+            "dataType": "int64",
+            "sourceColumn": "OrdreMois",
+            "summarizeBy": "none",
+            "lineageTag": "93d11ecf-fc3d-53f6-83e6-1aef45a9c017",
+            "isHidden": true
+          },
+          {
+            "name": "Mois",
+            "dataType": "string",
+            "sourceColumn": "Mois",
+            "summarizeBy": "none",
+            "lineageTag": "d56ebe9d-866d-5a84-a1a2-e154f5fa61f9",
+            "sortByColumn": "OrdreMois"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendrier",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Aissatou Diallo / Ateliers Nova",
+                "let",
+                "    Dates = Table.FromColumns({List.Dates(#date(2026,1,1),365,#duration(1,0,0,0))}, type table [Date=date]),",
+                "    Annee = Table.AddColumn(Dates, \"Année\", each Date.Year([Date]), Int64.Type),",
+                "    Trim = Table.AddColumn(Annee, \"Trimestre\", each \"T\" & Text.From(Date.QuarterOfYear([Date])), type text),",
+                "    Ordre = Table.AddColumn(Trim, \"OrdreMois\", each Date.Month([Date]), Int64.Type),",
+                "    Libelles = Table.AddColumn(Ordre, \"Mois\", each Date.ToText([Date], \"MMMM\", \"fr-FR\"), type text)",
+                "in",
+                "    Libelles"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Exercice et période",
+            "lineageTag": "759eb7dd-2510-586c-af0a-c0dd6ead028f",
+            "levels": [
+              {
+                "name": "Année",
+                "ordinal": 0,
+                "column": "Année",
+                "lineageTag": "767273a3-3a38-512b-9029-f9fd133599e8"
+              },
+              {
+                "name": "Trimestre",
+                "ordinal": 1,
+                "column": "Trimestre",
+                "lineageTag": "86ea1ddb-8fc1-5d40-bab4-c93d19903268"
+              },
+              {
+                "name": "Mois",
+                "ordinal": 2,
+                "column": "Mois",
+                "lineageTag": "a909cd28-aaf6-5551-87fb-de4a9f2f71ab"
+              }
+            ]
+          }
+        ],
+        "dataCategory": "Time",
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Rejets",
+        "description": "Montants dépliés par cause. Une ligne par atelier, mois et cause.",
+        "lineageTag": "ca521bab-2d76-5e50-ac82-31afe3e9ba10",
+        "columns": [
+          {
+            "name": "DateMois",
+            "dataType": "dateTime",
+            "sourceColumn": "DateMois",
+            "summarizeBy": "none",
+            "lineageTag": "53110b77-a78e-5257-830c-357cf5ec39ac",
+            "isHidden": true,
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Site",
+            "dataType": "string",
+            "sourceColumn": "Site",
+            "summarizeBy": "none",
+            "lineageTag": "8061c08e-fbc9-5319-a748-ea2b6ac3eb3a",
+            "isHidden": true
+          },
+          {
+            "name": "Cause",
+            "dataType": "string",
+            "sourceColumn": "Cause",
+            "summarizeBy": "none",
+            "lineageTag": "4028d44f-503d-57a3-a1dc-8d3d6aa542fa",
+            "isHidden": true
+          },
+          {
+            "name": "Nombre",
+            "dataType": "int64",
+            "sourceColumn": "Nombre",
+            "summarizeBy": "none",
+            "lineageTag": "9bb60afb-ebd7-5505-a104-b0cd24ee6d52",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rejets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Aissatou Diallo / Ateliers Nova",
+                "let",
+                "    Cle = Table.SelectColumns(Production,{\"Site\",\"DateMois\",\"Dimension\",\"Surface\",\"Assemblage\"}),",
+                "    Long = Table.Unpivot(Cle,{\"Dimension\",\"Surface\",\"Assemblage\"},\"Cause\",\"Nombre\"),",
+                "    Types = Table.TransformColumnTypes(Long,{{\"Nombre\",Int64.Type},{\"Cause\",type text}})",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      },
+      {
+        "name": "Seuil",
+        "description": "Hypothèse du taux maximum acceptable. Paramètre indépendant des données de production.",
+        "lineageTag": "05a8b945-20be-5c46-9407-78f1dfda8caa",
+        "columns": [
+          {
+            "name": "Taux",
+            "dataType": "double",
+            "sourceColumn": "Taux",
+            "summarizeBy": "none",
+            "lineageTag": "1177050c-81a8-530a-9873-576a4846eafe",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Choix",
+            "dataType": "string",
+            "sourceColumn": "Choix",
+            "summarizeBy": "none",
+            "lineageTag": "d3b6f5f5-5029-5d5a-b09d-46db6693d802",
+            "sortByColumn": "Taux"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Seuil",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Aissatou Diallo / Ateliers Nova",
+                "#table(type table [Taux=number, Choix=text], {{0.02, \"2 %\"}, {0.025, \"2,5 %\"}, {0.03, \"3 %\"}, {0.035, \"3,5 %\"}, {0.04, \"4 %\"}})"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PortfolioAuthor",
+            "value": "Aissatou Diallo"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d1005d48-9fb9-5f73-9b12-d6ce3dfbcaff",
+        "fromTable": "Production",
+        "fromColumn": "Site",
+        "toTable": "Sites",
+        "toColumn": "Site",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "2977b63d-a6ee-565c-bea5-c0466b2135c4",
+        "fromTable": "Production",
+        "fromColumn": "DateMois",
+        "toTable": "Calendrier",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "3ecc477a-6683-5cd5-8d76-d5dc0e31e499",
+        "fromTable": "Rejets",
+        "fromColumn": "Site",
+        "toTable": "Sites",
+        "toColumn": "Site",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "eac91a18-d726-5dbf-9c40-54abf2a6ffa5",
+        "fromTable": "Rejets",
+        "fromColumn": "DateMois",
+        "toTable": "Calendrier",
+        "toColumn": "Date",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "dbbe7899-87cf-511e-a56c-757896547379",
+        "fromTable": "Rejets",
+        "fromColumn": "Cause",
+        "toTable": "Causes",
+        "toColumn": "Cause",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "roles": [
+      {
+        "name": "Atelier_Lille",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Sites",
+            "filterExpression": "'Sites'[Site] = \"Lille\""
+          }
+        ]
+      },
+      {
+        "name": "Atelier_Lyon",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Sites",
+            "filterExpression": "'Sites'[Site] = \"Lyon\""
+          }
+        ]
+      },
+      {
+        "name": "Atelier_Nantes",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Sites",
+            "filterExpression": "'Sites'[Site] = \"Nantes\""
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PortfolioAuthor",
+        "value": "Aissatou Diallo"
+      }
+    ]
+  }
+}

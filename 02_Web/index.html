@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="author" content="Aissatou Diallo"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ateliers Nova | Production 2026</title>
+<style>
+@font-face{font-family:Plex;src:url(a.woff)}@font-face{font-family:Plex;src:url(b.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#f5f5f1;font-family:Plex,Arial,sans-serif;color:#102e43;--navy:#0b273e;--teal:#007d7a;--orange:#c35424;font-size:16px;font-variant-numeric:tabular-nums}header{background:var(--navy);color:white}header>div,main{max-width:1490px;margin:auto;padding:0 4.1vw}header>div,.rail,nav,.metrics,.mark,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header>div{height:73px}.mark{font-size:23px;letter-spacing:-.8px;color:white;font-weight:700;gap:10px}.mark svg{width:37px}button,select{font:inherit;cursor:pointer;border:none;background:none;color:inherit}nav{gap:23px}nav button{line-height:67px;color:#c7d5dc;font-size:16px;border-bottom:3px solid transparent}nav button.on{color:white;font-weight:700;border-color:#72d3c4}button:hover{color:var(--teal)}header button:hover{color:#7be0cf}.info{font-size:13px;letter-spacing:1px;color:#b4ccd6}h1,h2,h3,p{margin:0}h1{font-size:36px;letter-spacing:-1.5px}.rail{min-height:104px}.filters{display:flex;gap:10px;align-items:end}label{font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:3px;color:#597082}select,.secondary{border:1px solid #cbd6d8;color:var(--navy);background:white;padding:8px 12px;border-radius:3px;font-size:14px;height:41px;min-width:110px;font-weight:400}.secondary{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px}.secondary:hover,tbody tr:hover{background:#dceee7}.metrics{border-top:1px solid #bdcacc;border-bottom:1px solid #bdcacc;gap:0;padding:21px 0}.stat{width:25%;border-right:1px solid #ccd7d5;padding:0 2.4vw}.stat:first-child{padding-left:0}.stat:last-child{border:0;padding-right:0}.stat strong{font-size:37px;letter-spacing:-1.6px;line-height:1.34;display:block}.stat label,.eyebrow,.tag{font-size:12px;letter-spacing:1.4px;text-transform:uppercase}.stat small,.dim{font-size:14px;color:#4e6775}.eyebrow{color:var(--teal);font-weight:bold}.chartgrid{display:grid;grid-template-columns:1.78fr 1fr;gap:18px;margin:22px 0 18px;align-items:stretch}section{background:white;padding:21px 23px;min-width:0;border-bottom:1px solid #cbd6d6}.viz svg{display:block;width:100%;height:227px;overflow:visible}.viz svg text{font:14px Plex;fill:#425d6d}.viz svg .hot{font-weight:bold;fill:#0b273e}svg rect[data-month]{cursor:pointer;fill:transparent}svg rect[data-month]:hover{fill:#1836510b}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:14px;letter-spacing:.2px}.note{font-size:14px;line-height:1.35;color:#4d6676;margin-top:8px;min-height:38px}.key{display:flex;gap:15px;font-size:13px;color:#496172}.key span::before{content:'';display:inline-block;width:12px;height:9px;background:var(--teal);margin-right:6px}.key span+span::before{background:var(--orange)}.breakdown{display:flex;flex-direction:column;justify-content:space-evenly;height:220px}.breakdown button{text-align:left;position:relative;padding:0;font-size:15px;width:100%}.track{display:block;height:11px;background:#eaf0f2;margin-top:7px}.track i{display:block;height:100%;background:var(--teal)}table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;white-space:nowrap}th,td{padding:8px 13px;border-bottom:1px solid #e3e9e8}th{font-size:13px;color:#536e7d;font-weight:400;border-bottom:1px solid #cbd6d8}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td:first-child button{padding:0;color:var(--teal);font-weight:700}.inner{overflow:auto}.row{min-height:32px}.export{color:var(--teal);font-size:14px;font-weight:bold}footer{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#51697b;margin:13px 0 20px}#live{font-size:13px;color:#b8f4e5}.bad{color:#aa421c}.good{color:var(--teal)}
+@media(min-width:992px) and (max-height:920px){header>div{height:62px}nav button{line-height:56px}.rail{min-height:88px}.metrics{padding:14px 0}.stat strong{font-size:33px}.chartgrid{margin:15px 0}.viz svg,.breakdown{height:191px}section{padding:14px 20px}th,td{padding:6px 10px}.note{font-size:13px;min-height:33px}h1{font-size:32px}}
+@media(max-width:980px){.info{display:none}.rail{align-items:start;flex-direction:column;padding:22px 0}.chartgrid{grid-template-columns:1fr}.stat strong{font-size:27px}.stat small{font-size:12px}.stat label{font-size:10px}.filters{flex-wrap:wrap}.viz svg{height:auto}nav{gap:5px}}
+@media(max-width:695px){header>div{height:auto;align-items:start;flex-direction:column;gap:0;padding-top:15px}nav{width:100%}nav button{font-size:14px;line-height:42px}.rail{gap:9px}h1{font-size:28px}.metrics{flex-wrap:wrap;row-gap:15px}.stat{width:50%;padding-left:12px}.stat:nth-child(2){border:0}.stat:nth-child(3){padding-left:0}.row{flex-wrap:wrap;gap:8px}.viz svg{min-width:550px}.viz{overflow:auto}.key{margin-bottom:10px}section{padding:16px}.secondary,select{padding:6px 8px;min-width:90px;font-size:13px}footer{display:block}.mark{font-size:19px}.tag{font-size:10px}.stat strong{font-size:25px}.filters{gap:8px}h2{font-size:18px}}
+</style>
+<header><div><span class="mark"><svg viewBox="0 0 42 35" aria-hidden="true"><path d="M1 31L16 4H24L9 31Z" fill="#83dfcb"/><path d="M17 31L28 11L40 31Z" fill="#fb8856"/></svg>ATELIERS NOVA</span><nav><button data-view="0" class="on">Production</button><button data-view="1">Qualité</button><button data-view="2">Budget flexible</button></nav><span class="info">EXERCICE 2026 &nbsp; / &nbsp; <span id="live"></span></span></div></header>
+<main>
+<div class="rail"><div><span class="eyebrow">Pilotage industriel</span><h1 id="heading"></h1></div>
+<div class="filters"><label>Atelier<select id="site"><option value="">Tous les sites</option><option>Lille</option><option>Lyon</option><option>Nantes</option></select></label>
+<label>Mois<select id="month"><option value="">Année entière</option></select></label>
+<label>Cible de rebut<select id="goal"><option value="2">2 %</option><option value="2.5">2,5 %</option><option value="3" selected>3 %</option><option value="3.5">3,5 %</option><option value="4">4 %</option></select></label>
+<button id="reset" class="secondary" title="Rétablir la sélection initiale">↺ &nbsp;Réinitialiser</button></div></div>
+<div class="metrics" id="kpis" aria-live="polite"></div>
+<div class="chartgrid">
+<section class="viz"><div class="row"><h2 id="curveTitle"></h2><div class="key" id="key"></div></div>
+<svg id="plot" viewBox="0 0 750 213" role="img" aria-label="Douze mois de 2026. Cliquer sur un mois pour le sélectionner."></svg><p class="note" id="caption"></p></section>
+<section><div class="row"><h2 id="barsTitle"></h2><span class="dim" id="period"></span></div><div class="breakdown" id="bars"></div><p class="note" id="tip"></p></section>
+</div>
+<section class="table"><div class="row"><h2 id="tableTitle">Détail par atelier</h2><button class="export" id="export">Exporter la sélection ↓</button></div><div class="inner"><table id="grid"></table></div></section>
+<footer><span>Aissatou Diallo &nbsp; / &nbsp; Ateliers Nova &nbsp; / &nbsp; Données simulées</span><span>Démonstration web autonome &nbsp; / &nbsp; Les montants sont exprimés en euros.</span></footer>
+</main>
+<script>
+const rows=[
+  {
+    "Mois": "Jan",
+    "OrdreMois": 1,
+    "Site": "Lille",
+    "Prévues": 9780,
+    "Produites": 9293,
+    "Rebuts": 410,
+    "Budget": 166260,
+    "Coût": 174832,
+    "Dimension": 171,
+    "Surface": 124,
+    "Assemblage": 115
+  },
+  {
+    "Mois": "Jan",
+    "OrdreMois": 1,
+    "Site": "Lyon",
+    "Prévues": 11811,
+    "Produites": 10979,
+    "Rebuts": 568,
+    "Budget": 212598,
+    "Coût": 223908,
+    "Dimension": 258,
+    "Surface": 191,
+    "Assemblage": 119
+  },
+  {
+    "Mois": "Jan",
+    "OrdreMois": 1,
+    "Site": "Nantes",
+    "Prévues": 13274,
+    "Produites": 12702,
+    "Rebuts": 539,
+    "Budget": 252206,
+    "Coût": 262358,
+    "Dimension": 225,
+    "Surface": 183,
+    "Assemblage": 131
+  },
+  {
+    "Mois": "Fév",
+    "OrdreMois": 2,
+    "Site": "Lille",
+    "Prévues": 10594,
+    "Produites": 10755,
+    "Rebuts": 442,
+    "Budget": 180098,
+    "Coût": 181224,
+    "Dimension": 187,
+    "Surface": 135,
+    "Assemblage": 120
+  },
+  {
+    "Mois": "Fév",
+    "OrdreMois": 2,
+    "Site": "Lyon",
+    "Prévues": 12811,
+    "Produites": 12803,
+    "Rebuts": 612,
+    "Budget": 230598,
+    "Coût": 239126,
+    "Dimension": 270,
+    "Surface": 180,
+    "Assemblage": 162
+  },
+  {
+    "Mois": "Fév",
+    "OrdreMois": 2,
+    "Site": "Nantes",
+    "Prévues": 12564,
+    "Produites": 12496,
+    "Rebuts": 484,
+    "Budget": 238716,
+    "Coût": 237771,
+    "Dimension": 224,
+    "Surface": 161,
+    "Assemblage": 99
+  },
+  {
+    "Mois": "Mar",
+    "OrdreMois": 3,
+    "Site": "Lille",
+    "Prévues": 11024,
+    "Produites": 10825,
+    "Rebuts": 403,
+    "Budget": 187408,
+    "Coût": 189980,
+    "Dimension": 175,
+    "Surface": 127,
+    "Assemblage": 101
+  },
+  {
+    "Mois": "Mar",
+    "OrdreMois": 3,
+    "Site": "Lyon",
+    "Prévues": 12197,
+    "Produites": 12135,
+    "Rebuts": 482,
+    "Budget": 219546,
+    "Coût": 227514,
+    "Dimension": 219,
+    "Surface": 157,
+    "Assemblage": 106
+  },
+  {
+    "Mois": "Mar",
+    "OrdreMois": 3,
+    "Site": "Nantes",
+    "Prévues": 13137,
+    "Produites": 13838,
+    "Rebuts": 478,
+    "Budget": 249603,
+    "Coût": 253676,
+    "Dimension": 223,
+    "Surface": 152,
+    "Assemblage": 103
+  },
+  {
+    "Mois": "Avr",
+    "OrdreMois": 4,
+    "Site": "Lille",
+    "Prévues": 11101,
+    "Produites": 10457,
+    "Rebuts": 380,
+    "Budget": 188717,
+    "Coût": 190780,
+    "Dimension": 157,
+    "Surface": 126,
+    "Assemblage": 97
+  },
+  {
+    "Mois": "Avr",
+    "OrdreMois": 4,
+    "Site": "Lyon",
+    "Prévues": 13034,
+    "Produites": 12033,
+    "Rebuts": 538,
+    "Budget": 234612,
+    "Coût": 244612,
+    "Dimension": 236,
+    "Surface": 163,
+    "Assemblage": 139
+  },
+  {
+    "Mois": "Avr",
+    "OrdreMois": 4,
+    "Site": "Nantes",
+    "Prévues": 14268,
+    "Produites": 14127,
+    "Rebuts": 533,
+    "Budget": 271092,
+    "Coût": 278301,
+    "Dimension": 248,
+    "Surface": 186,
+    "Assemblage": 99
+  },
+  {
+    "Mois": "Mai",
+    "OrdreMois": 5,
+    "Site": "Lille",
+    "Prévues": 11342,
+    "Produites": 11850,
+    "Rebuts": 403,
+    "Budget": 192814,
+    "Coût": 194578,
+    "Dimension": 185,
+    "Surface": 129,
+    "Assemblage": 89
+  },
+  {
+    "Mois": "Mai",
+    "OrdreMois": 5,
+    "Site": "Lyon",
+    "Prévues": 12391,
+    "Produites": 12958,
+    "Rebuts": 500,
+    "Budget": 223038,
+    "Coût": 228512,
+    "Dimension": 213,
+    "Surface": 146,
+    "Assemblage": 141
+  },
+  {
+    "Mois": "Mai",
+    "OrdreMois": 5,
+    "Site": "Nantes",
+    "Prévues": 13970,
+    "Produites": 14638,
+    "Rebuts": 479,
+    "Budget": 265430,
+    "Coût": 270487,
+    "Dimension": 210,
+    "Surface": 165,
+    "Assemblage": 104
+  },
+  {
+    "Mois": "Juin",
+    "OrdreMois": 6,
+    "Site": "Lille",
+    "Prévues": 10992,
+    "Produites": 11089,
+    "Rebuts": 333,
+    "Budget": 186864,
+    "Coût": 186491,
+    "Dimension": 153,
+    "Surface": 108,
+    "Assemblage": 72
+  },
+  {
+    "Mois": "Juin",
+    "OrdreMois": 6,
+    "Site": "Lyon",
+    "Prévues": 13494,
+    "Produites": 13649,
+    "Rebuts": 476,
+    "Budget": 242892,
+    "Coût": 247306,
+    "Dimension": 198,
+    "Surface": 158,
+    "Assemblage": 120
+  },
+  {
+    "Mois": "Juin",
+    "OrdreMois": 6,
+    "Site": "Nantes",
+    "Prévues": 14495,
+    "Produites": 14658,
+    "Rebuts": 436,
+    "Budget": 275405,
+    "Coût": 276617,
+    "Dimension": 204,
+    "Surface": 148,
+    "Assemblage": 84
+  },
+  {
+    "Mois": "Juil",
+    "OrdreMois": 7,
+    "Site": "Lille",
+    "Prévues": 11595,
+    "Produites": 10959,
+    "Rebuts": 324,
+    "Budget": 197115,
+    "Coût": 193158,
+    "Dimension": 135,
+    "Surface": 108,
+    "Assemblage": 81
+  },
+  {
+    "Mois": "Juil",
+    "OrdreMois": 7,
+    "Site": "Lyon",
+    "Prévues": 12668,
+    "Produites": 12047,
+    "Rebuts": 411,
+    "Budget": 228024,
+    "Coût": 221870,
+    "Dimension": 183,
+    "Surface": 142,
+    "Assemblage": 86
+  },
+  {
+    "Mois": "Juil",
+    "OrdreMois": 7,
+    "Site": "Nantes",
+    "Prévues": 13118,
+    "Produites": 13164,
+    "Rebuts": 388,
+    "Budget": 249242,
+    "Coût": 245645,
+    "Dimension": 177,
+    "Surface": 135,
+    "Assemblage": 76
+  },
+  {
+    "Mois": "Aoû",
+    "OrdreMois": 8,
+    "Site": "Lille",
+    "Prévues": 12141,
+    "Produites": 11301,
+    "Rebuts": 496,
+    "Budget": 206397,
+    "Coût": 219486,
+    "Dimension": 221,
+    "Surface": 167,
+    "Assemblage": 108
+  },
+  {
+    "Mois": "Aoû",
+    "OrdreMois": 8,
+    "Site": "Lyon",
+    "Prévues": 14001,
+    "Produites": 12522,
+    "Rebuts": 668,
+    "Budget": 252018,
+    "Coût": 269963,
+    "Dimension": 283,
+    "Surface": 217,
+    "Assemblage": 168
+  },
+  {
+    "Mois": "Aoû",
+    "OrdreMois": 8,
+    "Site": "Nantes",
+    "Prévues": 15348,
+    "Produites": 14582,
+    "Rebuts": 671,
+    "Budget": 291612,
+    "Coût": 307034,
+    "Dimension": 302,
+    "Surface": 232,
+    "Assemblage": 137
+  },
+  {
+    "Mois": "Sep",
+    "OrdreMois": 9,
+    "Site": "Lille",
+    "Prévues": 12548,
+    "Produites": 13216,
+    "Rebuts": 368,
+    "Budget": 213316,
+    "Coût": 209893,
+    "Dimension": 169,
+    "Surface": 118,
+    "Assemblage": 81
+  },
+  {
+    "Mois": "Sep",
+    "OrdreMois": 9,
+    "Site": "Lyon",
+    "Prévues": 12637,
+    "Produites": 12083,
+    "Rebuts": 394,
+    "Budget": 227466,
+    "Coût": 232433,
+    "Dimension": 163,
+    "Surface": 122,
+    "Assemblage": 109
+  },
+  {
+    "Mois": "Sep",
+    "OrdreMois": 9,
+    "Site": "Nantes",
+    "Prévues": 14194,
+    "Produites": 14784,
+    "Rebuts": 387,
+    "Budget": 269686,
+    "Coût": 266579,
+    "Dimension": 166,
+    "Surface": 119,
+    "Assemblage": 102
+  },
+  {
+    "Mois": "Oct",
+    "OrdreMois": 10,
+    "Site": "Lille",
+    "Prévues": 11872,
+    "Produites": 12106,
+    "Rebuts": 347,
+    "Budget": 201824,
+    "Coût": 204709,
+    "Dimension": 159,
+    "Surface": 104,
+    "Assemblage": 84
+  },
+  {
+    "Mois": "Oct",
+    "OrdreMois": 10,
+    "Site": "Lyon",
+    "Prévues": 13520,
+    "Produites": 13786,
+    "Rebuts": 428,
+    "Budget": 243360,
+    "Coût": 251030,
+    "Dimension": 193,
+    "Surface": 126,
+    "Assemblage": 109
+  },
+  {
+    "Mois": "Oct",
+    "OrdreMois": 10,
+    "Site": "Nantes",
+    "Prévues": 14527,
+    "Produites": 14899,
+    "Rebuts": 425,
+    "Budget": 276013,
+    "Coût": 273275,
+    "Dimension": 188,
+    "Surface": 145,
+    "Assemblage": 92
+  },
+  {
+    "Mois": "Nov",
+    "OrdreMois": 11,
+    "Site": "Lille",
+    "Prévues": 12299,
+    "Produites": 13534,
+    "Rebuts": 313,
+    "Budget": 209083,
+    "Coût": 215084,
+    "Dimension": 145,
+    "Surface": 93,
+    "Assemblage": 75
+  },
+  {
+    "Mois": "Nov",
+    "OrdreMois": 11,
+    "Site": "Lyon",
+    "Prévues": 13751,
+    "Produites": 14821,
+    "Rebuts": 461,
+    "Budget": 247518,
+    "Coût": 261380,
+    "Dimension": 193,
+    "Surface": 157,
+    "Assemblage": 111
+  },
+  {
+    "Mois": "Nov",
+    "OrdreMois": 11,
+    "Site": "Nantes",
+    "Prévues": 14734,
+    "Produites": 15825,
+    "Rebuts": 387,
+    "Budget": 279946,
+    "Coût": 279839,
+    "Dimension": 166,
+    "Surface": 120,
+    "Assemblage": 101
+  },
+  {
+    "Mois": "Déc",
+    "OrdreMois": 12,
+    "Site": "Lille",
+    "Prévues": 12132,
+    "Produites": 13343,
+    "Rebuts": 329,
+    "Budget": 206244,
+    "Coût": 214313,
+    "Dimension": 144,
+    "Surface": 102,
+    "Assemblage": 83
+  },
+  {
+    "Mois": "Déc",
+    "OrdreMois": 12,
+    "Site": "Lyon",
+    "Prévues": 13859,
+    "Produites": 14477,
+    "Rebuts": 446,
+    "Budget": 249462,
+    "Coût": 267585,
+    "Dimension": 205,
+    "Surface": 152,
+    "Assemblage": 89
+  },
+  {
+    "Mois": "Déc",
+    "OrdreMois": 12,
+    "Site": "Nantes",
+    "Prévues": 14600,
+    "Produites": 16590,
+    "Rebuts": 419,
+    "Budget": 277400,
+    "Coût": 291187,
+    "Dimension": 182,
+    "Surface": 141,
+    "Assemblage": 96
+  }
+]
+, names=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],el=id=>document.getElementById(id),
+f=(x,k=0)=>x.toLocaleString('fr-FR',{minimumFractionDigits:k,maximumFractionDigits:k}),money=(x,k=0)=>f(x,k)+' €',pct=x=>f(x*100,2)+' %',sg=x=>(x>0?'+':'')+money(x),
+sites=['Lille','Lyon','Nantes'],col=['#007d7a','#c35424','#345777']
+let view=0,selected=[]
+names.forEach((n,i)=>el('month').add(new Option(n,i+1)))
+function sum(t){
+ const s=k=>t.reduce((a,x)=>a+x[k],0),u=s('Produites'),p=s('Prévues'),r=s('Rebuts'),c=s('Coût'),b=s('Budget'),flex=t.reduce((a,x)=>a+x.Produites*x.Budget/x.Prévues,0),cap=Math.floor((u*Number(el('goal').value)/100)+1e-8)
+ return {u,p,r,c,b,flex,target:cap,q:Math.max(0,r-cap),rate:r/u,net:u-r,unit:c/u,cost:c-flex,volume:flex-b,delta:c-b,causes:['Dimension','Surface','Assemblage'].map(s)}
+}
+function stats(a){
+ const items=[
+ [['Production',f(a.u),f(a.p)+' unités prévues'],['Plan réalisé',pct(a.u/a.p),f(a.u-a.p)+' unités d’écart'],['Taux de rebut',pct(a.rate),f(a.r)+' pièces écartées'],['Coût par pièce',money(a.unit,2),sg(a.delta)+' sur le budget']],
+ [['Pièces conformes',f(a.net),pct(1-a.rate)+' du volume'],['Taux de rebut',pct(a.rate),'Cible de '+pct(+el('goal').value/100)],['Rebuts à éviter',f(a.q),'Plafond de '+f(a.target)+' pièces'],['Coût par conforme',money(a.c/a.net,2),money(a.unit,2)+' par pièce produite']],
+ [['Coût réel',money(a.c),money(a.b)+' au budget'],['Budget flexible',money(a.flex),'Au volume réalisé'],['Effet volume',sg(a.volume),'Volume au coût prévu'],['Effet coût',sg(a.cost),sg(a.delta)+' sur le budget']]
+ ][view]
+ el('kpis').innerHTML=items.map(([a,b,c],j)=>'<div class="stat"><label>'+a+'</label><strong class="'+(j===0?'good':j===2&&view!==2&&sum(selected).q>0?'bad':'')+'">'+b+'</strong><small>'+c+'</small></div>').join('')
+}
+function curve(scope,m){
+ let data=names.map((n,j)=>sum(scope.filter(t=>t.OrdreMois===j+1))),z=data.map(a=>[[a.u,a.p],[100*a.rate,+el('goal').value],[a.volume/1000,a.cost/1000]][view]),xy=z.flat(),lo=view===0?Math.min(...xy)*.92:Math.min(...xy,0)*1.1,hi=Math.max(...xy)*1.08,X=j=>76+58*j,Y=y=>174-(y-lo)/(hi-lo)*147
+ let s='',unit=['',' %',' k€'][view],labels=[['Produites','Prévues'],['Taux de rebut','Cible'],['Volume','Coût']][view]
+ el('curveTitle').textContent=['Production mensuelle','Taux de rebut mensuel','Écart mensuel au budget'][view]
+ el('key').innerHTML=labels.map(x=>'<span>'+x+'</span>').join('')
+ for(let i=0;i<4;i++){
+  const y=lo+i*(hi-lo)/3
+  s+='<line x1="57" x2="737" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="#d8e3e5"/><text x="48" y="'+(Y(y)+4)+'" text-anchor="end">'+(view===0?f(y/1000,1)+' k':f(y,view===1?1:0)+unit)+'</text>'
+ }
+ if(m)s+='<rect x="'+(X(m-1)-23)+'" y="14" width="47" height="165" fill="#dbece6"/>'
+ if(view===2)s+='<line x1="57" x2="737" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#94a8aa"/>'
+ for(let p of [1,0]){
+  if(view!==2)s+='<polyline fill="none" stroke="'+col[p]+'" stroke-width="3.2" '+(p?'stroke-dasharray="7 5" ':'')+'points="'+z.map((a,i)=>X(i)+','+Y(a[p])).join(' ')+'"/>'
+  z.forEach((a,i)=>{
+   if(view===2)s+='<rect x="'+(X(i)+p*17-16)+'" width="15" y="'+Math.min(Y(0),Y(a[p]))+'" height="'+Math.abs(Y(0)-Y(a[p]))+'" fill="'+col[p]+'"/>'
+   else if(!p||!view)s+='<circle cx="'+X(i)+'" cy="'+Y(a[p])+'" r="4.2" fill="'+col[p]+'"/>'
+  })
+ }
+ names.forEach((v,i)=>{s+='<text x="'+X(i)+'" y="202" text-anchor="middle" class="'+(m===i+1?'hot':'')+'">'+v.slice(0,3)+'</text><rect x="'+(X(i)-24)+'" width="50" height="208" data-month="'+(i+1)+'"><title>'+v+' · '+labels[0]+' '+f(z[i][0],view?2:0)+unit+' / '+labels[1]+' '+f(z[i][1],view?2:0)+unit+'</title></rect>'})
+ el('plot').innerHTML=s
+ el('caption').textContent=['Le volume fabriqué inclut les rebuts. Cliquer sur un mois pour filtrer les indicateurs et le tableau.','Le plafond de rebuts se calcule sur le volume de la sélection. Modifier la cible permet de mesurer l’effort requis.','Le budget flexible valorise la production réelle au coût prévu de chaque atelier. Les deux effets s’additionnent.'][view]
+ el('plot').querySelectorAll('[data-month]').forEach(n=>n.onclick=()=>{el('month').value=+n.dataset.month===m?'':n.dataset.month;update()})
+}
+function update(){
+ const s=el('site').value,m=Number(el('month').value),scope=rows.filter(x=>!s||s===x.Site),per=rows.filter(x=>!m||x.OrdreMois===m)
+ selected=scope.filter(x=>!m||x.OrdreMois===m)
+ const a=sum(selected);el('live').textContent=s||'GROUPE'
+ el('heading').textContent=['Volumes et coûts','Rebuts et conformité','Du budget au coût réel'][view]
+ el('period').textContent=m?names[m-1]:'2026'
+ stats(a);curve(scope,m)
+ el('barsTitle').textContent=['Taux de rebut par atelier','Motifs des rebuts','Effet coût par atelier'][view]
+ const b=(view===1?a.causes.map((v,j)=>[['Dimension','Surface','Assemblage'][j],v,f(v)+'  /  '+pct(v/a.r)]):sites.map(k=>{const v=sum(per.filter(x=>x.Site===k));return [k,view===0?v.rate:v.cost,view===0?pct(v.rate):sg(v.cost)]})).sort((a,b)=>b[1]-a[1])
+ el('bars').innerHTML=b.map(([k,v,out],j)=>'<button '+(view===1?'disabled':'data-site="'+k+'"')+'><span class="row"><b>'+k+'</b><b>'+out+'</b></span><span class="track"><i style="width:'+100*Math.abs(v)/Math.max(...b.map(y=>Math.abs(y[1])))+'%;background:'+(view===2&&v>0?col[1]:view!==1&&s===k?'#112e43':view===1?col[j]:col[0])+'"></i></span></button>').join('')
+ el('bars').querySelectorAll('[data-site]').forEach(x=>x.onclick=()=>{el('site').value=s===x.dataset.site?'':x.dataset.site;update()})
+ el('tip').textContent=['Les trois ateliers restent visibles pour la comparaison. Cliquez sur une barre pour isoler le site.','Une pièce rebutée reçoit un seul motif principal. Le total des motifs correspond aux pièces écartées.','Longueur proportionnelle au montant absolu. Un montant positif indique un dépassement à volume réel.'][view]
+ const header=[['Atelier','Prévues','Produites','Conformes','Rebuts','Taux','Coût unitaire','Écart budget'],['Atelier','Produites','Dimension','Surface','Assemblage','Rebuts','Taux','À éviter'],['Atelier','Budget','Budget flexible','Réalisé','Effet volume','Effet coût','Écart total']][view]
+ el('grid').innerHTML='<thead><tr>'+header.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+sites.filter(y=>!s||y===s).map(k=>{let x=sum(selected.filter(y=>y.Site===k));return '<tr><td><button data-s="'+k+'">'+k+'</button></td>'+[[f(x.p),f(x.u),f(x.net),f(x.r),pct(x.rate),money(x.unit,2),sg(x.delta)],[f(x.u),...x.causes.map(z=>f(z)),f(x.r),pct(x.rate),f(x.q)],[money(x.b),money(x.flex),money(x.c),sg(x.volume),sg(x.cost),sg(x.delta)]][view].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('')+'</tbody>'
+ el('grid').querySelectorAll('button').forEach(x=>x.onclick=()=>{el('site').value=s===x.dataset.s?'':x.dataset.s;update()})
+ document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',view===+b.dataset.view);b.setAttribute('aria-pressed',view===+b.dataset.view)})
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=+b.dataset.view;update()})
+document.querySelectorAll('select').forEach(b=>b.onchange=update)
+el('reset').onclick=()=>{el('month').value=el('site').value='';el('goal').value='3';update()}
+el('export').onclick=()=>{const csv='\uFEFF'+[Object.keys(rows[0]),...selected.map(x=>Object.values(x))].map(v=>v.join(';')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Ateliers_Nova_2026.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),600)}
+update()
+</script></html>

@@ -1,0 +1,6 @@
+﻿Origine du filtre;Détail filtré;Cardinalité;Statut;Propagation
+Sites.Site;Production.Site;one → many;Active;oneDirection
+Calendrier.Date;Production.DateMois;one → many;Active;oneDirection
+Sites.Site;Rejets.Site;one → many;Active;oneDirection
+Calendrier.Date;Rejets.DateMois;one → many;Active;oneDirection
+Causes.Cause;Rejets.Cause;one → many;Active;oneDirection

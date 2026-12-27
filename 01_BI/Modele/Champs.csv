@@ -1,0 +1,26 @@
+﻿Table;Champ;Type;Visibilité;Définition
+Production;Mois;string;Masqué;Mois
+Production;OrdreMois;int64;Masqué;OrdreMois
+Production;Site;string;Masqué;Site
+Production;Prévues;int64;Visible;Prévues
+Production;Produites;int64;Visible;Produites
+Production;Base Rebuts;int64;Masqué;Rebuts
+Production;Base Budget;int64;Masqué;Budget
+Production;Coût;int64;Visible;Coût
+Production;Base Dimension;int64;Masqué;Dimension
+Production;Base Surface;int64;Masqué;Surface
+Production;Base Assemblage;int64;Masqué;Assemblage
+Production;DateMois;dateTime;Masqué;DateMois
+Causes;Cause;string;Visible;Cause
+Sites;Site;string;Visible;Site
+Calendrier;Date;dateTime;Visible;Date
+Calendrier;Année;int64;Visible;Année
+Calendrier;Trimestre;string;Visible;Trimestre
+Calendrier;OrdreMois;int64;Masqué;OrdreMois
+Calendrier;Mois;string;Visible;Mois
+Rejets;DateMois;dateTime;Masqué;DateMois
+Rejets;Site;string;Masqué;Site
+Rejets;Cause;string;Masqué;Cause
+Rejets;Nombre;int64;Masqué;Nombre
+Seuil;Taux;double;Visible;Taux
+Seuil;Choix;string;Visible;Choix

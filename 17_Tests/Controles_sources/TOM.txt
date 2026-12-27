@@ -1,0 +1,8 @@
+Aissatou Diallo / Ateliers Nova / Archive des contrôles V2
+
+Microsoft.AnalysisServices.Tabular.Database DeserializeDatabase(System.String, Microsoft.AnalysisServices.Tabular.DeserializeOptions, Microsoft.AnalysisServices.CompatibilityMode)
+Performance_Industrielle 6 5 3
+measures 30
+refs [('Production', 'Sites'), ('Production', 'Calendrier'), ('Rejets', 'Sites'), ('Rejets', 'Calendrier'), ('Rejets', 'Causes')]
+[('Atelier_Lille', 1), ('Atelier_Lyon', 1), ('Atelier_Nantes', 1)]
+TMDL ok 6 30

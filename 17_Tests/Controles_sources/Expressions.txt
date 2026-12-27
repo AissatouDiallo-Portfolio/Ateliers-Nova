@@ -1,0 +1,5 @@
+Aissatou Diallo / Ateliers Nova / Archive des contrôles V2
+
+Analyse lexicale et dépendances des mesures DAX. Aucun calcul de moteur.
+Mesures sans cycle relevé dans le graphe des références    30
+Verification.dax    98 unités lexicales

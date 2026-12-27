@@ -1,0 +1,31 @@
+﻿Table;Groupe;Indicateur;Interprétation;Format;DAX
+Production;01 Production;Unités produites;Unités produites sur le périmètre filtré.;#,0;SUM('Production'[Produites])
+Production;01 Production;Unités prévues;Unités prévues sur le périmètre filtré.;#,0;SUM('Production'[Prévues])
+Production;01 Production;Plan réalisé;Volume produit divisé par le volume prévu. Le volume inclut les rebuts.;0.0%;DIVIDE([Unités produites], [Unités prévues])
+Production;02 Qualité;Rebuts;Rebuts sur le périmètre filtré.;#,0;SUM('Production'[Base Rebuts])
+Production;02 Qualité;Taux de rebut;Nombre d’unités rebutées rapporté aux unités fabriquées.;0.00%;DIVIDE([Rebuts], [Unités produites])
+Production;02 Qualité;Objectif rebuts;Cible de rebut. 3 % par défaut en l’absence de valeur unique.;0.0%;SELECTEDVALUE('Seuil'[Taux], 0.03)
+Production;03 Budget;Budget;Budget sur le périmètre filtré.;"#,0 ""€""";SUM('Production'[Base Budget])
+Production;03 Budget;Coût réel;Coût réel sur le périmètre filtré.;"#,0 ""€""";SUM('Production'[Coût])
+Production;03 Budget;Écart budget;Coût réel moins budget initial. Un résultat positif signale un dépassement.;"+#,0 ""€"";-#,0 ""€"";0 ""€""";[Coût réel] - [Budget]
+Production;03 Budget;Coût unitaire;Coût unitaire sur le périmètre filtré.;"0.00 ""€""";DIVIDE([Coût réel], [Unités produites])
+Production;02 Qualité;Dimension;Dimension sur le périmètre filtré.;#,0;SUM('Production'[Base Dimension])
+Production;02 Qualité;Surface;Surface sur le périmètre filtré.;#,0;SUM('Production'[Base Surface])
+Production;02 Qualité;Assemblage;Assemblage sur le périmètre filtré.;#,0;SUM('Production'[Base Assemblage])
+Production;02 Qualité;Rebuts par cause;Nombre de pièces écartées pour le motif sélectionné, issu du dépivotage en Power Query.;#,0;SUM('Rejets'[Nombre])
+Production;01 Production;Unités conformes;Volume restant après exclusion des unités écartées.;#,0;[Unités produites] - [Rebuts]
+Production;01 Production;Écart unités;Surproduction positive ou volume manquant négatif.;#,0;[Unités produites] - [Unités prévues]
+Production;03 Budget;Coût par conforme;Coût complet modélisé rapporté aux pièces conformes.;"0.00 ""€""";DIVIDE([Coût réel], [Unités conformes])
+Production;03 Budget;Budget flexible;Production réelle au coût unitaire budgété de chaque couple atelier et mois.;"#,0 ""€"";-#,0 ""€"";0 ""€""";SUMX('Production', 'Production'[Produites] * DIVIDE('Production'[Base Budget], 'Production'[Prévues]))
+Production;03 Budget;Effet volume;Effet du volume et de la répartition des sites sur le budget.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Budget flexible] - [Budget]
+Production;03 Budget;Effet coût;Surcoût à volumes réels. Le détail des causes requiert des données de prix et de consommation.;"#,0 ""€"";-#,0 ""€"";0 ""€""";[Coût réel] - [Budget flexible]
+Production;04 Contrôles;Écart non expliqué;Le rapprochement doit rendre zéro.;"#,0 ""€"";-#,0 ""€"";0 ""€""";ROUND([Écart budget] - [Effet coût] - [Effet volume], 2)
+Production;05 Simulation;Rebuts autorisés;Plafond entier obtenu sur le périmètre agrégé.;#,0;INT(ROUND([Unités produites] * [Objectif rebuts], 8))
+Production;05 Simulation;Rebuts à éviter;Nombre minimal de rejets à prévenir à production constante pour respecter la cible. Valeur non additive.;#,0;IF(ISBLANK([Unités produites]), BLANK(), MAX(0, [Rebuts] - [Rebuts autorisés]))
+Production;05 Simulation;Rebuts à éviter localement;Somme des efforts à fournir si chaque atelier doit respecter sa propre cible.;#,0;SUMX(VALUES('Sites'[Site]), [Rebuts à éviter])
+Production;05 Simulation;Écart cible en points;Écart du taux de rebut à la cible en points de pourcentage.;"0.00 ""pt""";100 * ([Taux de rebut] - [Objectif rebuts])
+Production;04 Contrôles;Contrôle des causes;Toutes causes confondues, le total des motifs doit égaler les rebuts déclarés.;#,0;CALCULATE([Rebuts par cause], REMOVEFILTERS('Causes')) - [Rebuts]
+Production;06 Temps;Production cumulée;Unités produites depuis le début de l’année.;#,0;TOTALYTD([Unités produites], 'Calendrier'[Date])
+Production;06 Temps;Taux M-1;Comparatif avec le mois précédent pour une sélection mensuelle unique. Janvier reste vide.;0.00%;IF(HASONEVALUE('Calendrier'[OrdreMois]), CALCULATE([Taux de rebut], DATEADD('Calendrier'[Date], -1, MONTH)))
+Production;06 Temps;Variation en points;Variation mensuelle, en points de pourcentage.;"0.00 ""pt""";VAR _avant = [Taux M-1] RETURN IF(NOT ISBLANK(_avant), 100 * ([Taux de rebut] - _avant))
+Production;02 Qualité;Rang atelier;Classement par taux de rebut décroissant dans le périmètre sélectionné.;#,0;IF(ISINSCOPE('Sites'[Site]), RANKX(ALLSELECTED('Sites'[Site]), [Taux de rebut], , DESC, DENSE))

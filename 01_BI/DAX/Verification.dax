@@ -1,0 +1,9 @@
+// Aissatou Diallo / Ateliers Nova
+EVALUATE
+SUMMARIZECOLUMNS('Sites'[Site],"Production",[Unités produites],"Rebuts",[Rebuts],"Taux",[Taux de rebut],"Budget",[Budget],"Écart",[Écart budget],"Volume",[Effet volume],"Coût",[Effet coût],"Contrôle",[Écart non expliqué])
+ORDER BY 'Sites'[Site]
+EVALUATE
+SUMMARIZECOLUMNS('Seuil'[Choix],"Taux cible",[Objectif rebuts],"Effort consolidé",[Rebuts à éviter],"Cumul par site",[Rebuts à éviter localement])
+ORDER BY [Taux cible]
+EVALUATE
+ROW("Volume",[Unités produites],"Rebuts",[Rebuts],"Conformes",[Unités conformes],"Budget",[Budget],"Coût",[Coût réel],"Variation",[Écart budget],"Pont",[Écart non expliqué],"Causes",[Contrôle des causes])

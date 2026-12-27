@@ -1,0 +1,4 @@
+﻿Rôle;Droit modèle;Table;Condition
+Atelier_Lille;read;Sites;"'Sites'[Site] = ""Lille"""
+Atelier_Lyon;read;Sites;"'Sites'[Site] = ""Lyon"""
+Atelier_Nantes;read;Sites;"'Sites'[Site] = ""Nantes"""

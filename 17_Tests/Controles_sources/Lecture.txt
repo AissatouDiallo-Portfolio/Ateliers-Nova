@@ -1,0 +1,5 @@
+Aissatou Diallo / Ateliers Nova / Archive des contrôles V2
+
+Aissatou_Diallo_AN.pbip 6 tables, 5 relations, 30 mesures, 3 rôles.
+4 pages, 56 objets, 2 signets, 79 références visuelles examinées.
+Structure hors Desktop uniquement. Aucun calcul DAX ni contrôle de sécurité effectif.
